@@ -9,6 +9,7 @@ struct Cli {
 }
 #[derive(Subcommand)]
 enum Cmd {
+     /// Scan every added line in a repo's history
     Scan{
         #[arg(default_value = ".")]
         path: PathBuf
@@ -18,7 +19,6 @@ enum Cmd {
 fn main()->anyhow::Result<()> {
     let cli=Cli::parse();
     match cli.cmd{
-        /// Scan every added line in a repo's history
         Cmd::Scan{path}=>{
             if !path.join(".git").exists(){
                 anyhow::bail!("not a git repo: {}",path.display());
