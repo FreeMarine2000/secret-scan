@@ -27,4 +27,25 @@ mod tests {
     fn full_form() {
         assert_eq!(parse_hunk_header("@@ -2,2 +2,27 @@ mod model;"), Some((2, 2, 2, 27)));
     }
+    #[test]
+    fn new_count_omitted() {
+    assert_eq!(parse_hunk_header("@@ -11,0 +12 @@ enum Cmd {"), Some((11, 0, 12, 1)));
+}
+#[test]
+   fn old_count_omitted_pure_delete() {
+    assert_eq!(parse_hunk_header("@@ -21 +21,0 @@ fn main()"), Some((21, 1, 21, 0)));
+}
+#[test]
+   fn garbage() {
+    assert_eq!(parse_hunk_header("@@ garbage @@"), None);
+}
+#[test]
+   fn commit_marker() {
+    assert_eq!(parse_hunk_header("@@COMMIT@@abc"), None);
+}
+#[test]
+fn non_numeric() {
+    assert_eq!(parse_hunk_header("@@ -x,1 +2 @@"), None);
+}
+
 }
