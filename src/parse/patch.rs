@@ -1,7 +1,7 @@
 pub fn parse_hunk_header(line: &str)->Option<(u32,u32,u32,u32)>{
   let rest = line.strip_prefix("@@ -")?;
   let (ranges, _) = rest.split_once(" @@")?;
-  let (old, new)=rest.split_once(" +")?;
+  let (old, new)=ranges.split_once(" +")?;
    let(old_start,old_count)=parse_range(old)?;
    let(new_start,new_count)=parse_range(new)?;
    Some((old_start,old_count,new_start,new_count))
