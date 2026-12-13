@@ -19,3 +19,12 @@ fn parse_range(s:&str)->Option<(u32,u32)>{
         }
     }
 }
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn full_form() {
+        assert_eq!(parse_hunk_header("@@ -2,2 +2,27 @@ mod model;"), Some((2, 2, 2, 27)));
+    }
+}
